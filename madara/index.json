@@ -1,0 +1,62 @@
+{
+  "format": 1,
+  "name": "MangaCarta Sources",
+  "bundles": [
+    {
+      "id": "madara",
+      "version": 1,
+      "script": "https://raw.githubusercontent.com/proxy-link/mangacarta-sources/main/madara/engine.js",
+      "scriptSHA256": "6facab86450a45d139fdbc79bf82943ce49ce1d81e0a74830a14c271e545713c",
+      "sources": [
+        {
+          "localId": "lilymanga",
+          "name": "LilyManga",
+          "engine": "madaraTheme",
+          "adult": "none",
+          "capabilities": {
+            "search": true,
+            "popular": true,
+            "latestUpdates": true,
+            "detail": true,
+            "chapters": true,
+            "pages": true,
+            "webURL": true
+          },
+          "languages": {
+            "mode": "fixed",
+            "values": [
+              "en"
+            ]
+          },
+          "network": {
+            "httpOrigins": [
+              "https://lilymanga.net"
+            ],
+            "browserOrigins": [],
+            "assetOrigins": [
+              "https://lilymanga.net"
+            ]
+          },
+          "presentation": {
+            "feeds": {
+              "popular": {
+                "eyebrow": "Popular"
+              },
+              "latestUpdates": {
+                "eyebrow": "New chapters"
+              }
+            }
+          },
+          "hostAPI": {
+            "minimum": "1.0",
+            "maximumExclusive": "2.0"
+          },
+          "configuration": {
+            "baseURL": "https://lilymanga.net",
+            "directory": "comic"
+          }
+        }
+      ]
+    }
+  ]
+}
