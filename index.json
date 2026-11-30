@@ -3,6 +3,56 @@
   "name": "MangaCarta Sources",
   "bundles": [
     {
+      "id": "mangadex-api",
+      "version": 3,
+      "script": "https://raw.githubusercontent.com/proxy-link/mangacarta-sources/main/mangadex/engine.js",
+      "scriptSHA256": "014e994ec44764ca87477a08464ac4b932df3330facd567e48f353cecf7f2c73",
+      "sources": [
+        {
+          "localId": "mangadex",
+          "name": "MangaDex",
+          "engine": "mangadexApi",
+          "adult": "mixed",
+          "externalIds": ["mal"],
+          "capabilities": {
+            "search": true,
+            "popular": true,
+            "newTitles": true,
+            "latestUpdates": true,
+            "tagBrowse": true,
+            "detail": true,
+            "chapters": true,
+            "pages": true,
+            "webURL": true,
+            "listing": true
+          },
+          "languages": { "mode": "fixed", "values": ["en"] },
+          "network": {
+            "httpOrigins": ["https://api.mangadex.org", "https://api.mangadex.network"],
+            "browserOrigins": ["https://mangadex.org"],
+            "assetOrigins": ["https://uploads.mangadex.org", "https://*.mangadex.network"],
+            "imageLoadReports": {
+              "endpoint": "https://api.mangadex.network/report",
+              "origins": ["https://*.mangadex.network"]
+            }
+          },
+          "presentation": {
+            "feeds": {
+              "popular": { "eyebrow": "Top rated" },
+              "latestUpdates": { "eyebrow": "New chapters" },
+              "newTitles": { "eyebrow": "Just added" }
+            }
+          },
+          "hostAPI": { "minimum": "1.3", "maximumExclusive": "2.0" },
+          "configuration": {
+            "apiBaseURL": "https://api.mangadex.org",
+            "coverBaseURL": "https://uploads.mangadex.org",
+            "siteBaseURL": "https://mangadex.org"
+          }
+        }
+      ]
+    },
+    {
       "id": "html-selector",
       "version": 2,
       "script": "https://raw.githubusercontent.com/proxy-link/mangacarta-sources/main/weebcentral/engine.js",
@@ -175,134 +225,22 @@
       ]
     },
     {
-      "id": "mangadex-api",
-      "version": 3,
-      "script": "https://raw.githubusercontent.com/proxy-link/mangacarta-sources/main/mangadex/engine.js",
-      "scriptSHA256": "4752dc1171004e65a04482e4adb86b69323c18bc42d2faa4f8657aedd84d6ceb",
-      "sources": [
-        {
-          "localId": "mangadex",
-          "name": "MangaDex",
-          "engine": "mangadexApi",
-          "adult": "mixed",
-          "externalIds": [
-            "mal"
-          ],
-          "capabilities": {
-            "search": true,
-            "popular": true,
-            "newTitles": true,
-            "latestUpdates": true,
-            "tagBrowse": true,
-            "detail": true,
-            "chapters": true,
-            "pages": true,
-            "webURL": true,
-            "listing": true
-          },
-          "languages": {
-            "mode": "fixed",
-            "values": [
-              "en"
-            ]
-          },
-          "network": {
-            "httpOrigins": [
-              "https://api.mangadex.org",
-              "https://api.mangadex.network"
-            ],
-            "browserOrigins": [
-              "https://mangadex.org"
-            ],
-            "assetOrigins": [
-              "https://uploads.mangadex.org",
-              "https://*.mangadex.network"
-            ],
-            "imageLoadReports": {
-              "endpoint": "https://api.mangadex.network/report",
-              "origins": [
-                "https://*.mangadex.network"
-              ]
-            }
-          },
-          "presentation": {
-            "feeds": {
-              "popular": {
-                "eyebrow": "Top rated"
-              },
-              "latestUpdates": {
-                "eyebrow": "New chapters"
-              },
-              "newTitles": {
-                "eyebrow": "Just added"
-              }
-            }
-          },
-          "hostAPI": {
-            "minimum": "1.3",
-            "maximumExclusive": "2.0"
-          },
-          "configuration": {
-            "apiBaseURL": "https://api.mangadex.org",
-            "coverBaseURL": "https://uploads.mangadex.org",
-            "siteBaseURL": "https://mangadex.org"
-          }
-        }
-      ]
-    },
-    {
       "id": "madara",
       "version": 1,
       "script": "https://raw.githubusercontent.com/proxy-link/mangacarta-sources/main/madara/engine.js",
-      "scriptSHA256": "6facab86450a45d139fdbc79bf82943ce49ce1d81e0a74830a14c271e545713c",
+      "scriptSHA256": "851341b46c7ac255001153a34d8a7b604c49121b1e3a8e73bd449bbf35857006",
       "sources": [
         {
           "localId": "lilymanga",
           "name": "LilyManga",
           "engine": "madaraTheme",
           "adult": "none",
-          "capabilities": {
-            "search": true,
-            "popular": true,
-            "latestUpdates": true,
-            "detail": true,
-            "chapters": true,
-            "pages": true,
-            "webURL": true
-          },
-          "languages": {
-            "mode": "fixed",
-            "values": [
-              "en"
-            ]
-          },
-          "network": {
-            "httpOrigins": [
-              "https://lilymanga.net"
-            ],
-            "browserOrigins": [],
-            "assetOrigins": [
-              "https://lilymanga.net"
-            ]
-          },
-          "presentation": {
-            "feeds": {
-              "popular": {
-                "eyebrow": "Popular"
-              },
-              "latestUpdates": {
-                "eyebrow": "New chapters"
-              }
-            }
-          },
-          "hostAPI": {
-            "minimum": "1.0",
-            "maximumExclusive": "2.0"
-          },
-          "configuration": {
-            "baseURL": "https://lilymanga.net",
-            "directory": "comic"
-          }
+          "capabilities": { "search": true, "popular": true, "latestUpdates": true, "detail": true, "chapters": true, "pages": true, "webURL": true },
+          "languages": { "mode": "fixed", "values": ["en"] },
+          "network": { "httpOrigins": ["https://lilymanga.net"], "browserOrigins": [], "assetOrigins": ["https://lilymanga.net"] },
+          "presentation": { "feeds": { "popular": { "eyebrow": "Popular" }, "latestUpdates": { "eyebrow": "New chapters" } } },
+          "hostAPI": { "minimum": "1.0", "maximumExclusive": "2.0" },
+          "configuration": { "baseURL": "https://lilymanga.net", "directory": "comic" }
         }
       ]
     }
