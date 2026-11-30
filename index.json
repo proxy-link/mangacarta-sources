@@ -6,7 +6,7 @@
       "id": "mangadex-api",
       "version": 3,
       "script": "https://raw.githubusercontent.com/proxy-link/mangacarta-sources/main/mangadex/engine.js",
-      "scriptSHA256": "1061f8ffbc477c3d864fe384fb8b3a9566c6f8887b30d1d7bb954c987d455e1f",
+      "scriptSHA256": "014e994ec44764ca87477a08464ac4b932df3330facd567e48f353cecf7f2c73",
       "sources": [
         {
           "localId": "mangadex",
@@ -228,7 +228,7 @@
       "id": "madara",
       "version": 1,
       "script": "https://raw.githubusercontent.com/proxy-link/mangacarta-sources/main/madara/engine.js",
-      "scriptSHA256": "cba3f5586dd216ddbe370d26cb306a43c3479d4626a33fd4fbf423d36d17e48e",
+      "scriptSHA256": "1061f8ffbc477c3d864fe384fb8b3a9566c6f8887b30d1d7bb954c987d455e1f",
       "sources": [
         {
           "localId": "lilymanga",
