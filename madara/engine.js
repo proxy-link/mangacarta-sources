@@ -251,7 +251,7 @@
       var tag = match[0];
       if (!/class=["'][^"']*\bwp-manga-chapter-img\b/i.test(tag)) continue;
       var source = attribute(tag, "data-src") || attribute(tag, "data-lazy-src") || attribute(tag, "src");
-      if (source && !/^data:image\//i.test(source.trim())) items.push({ url: absoluteURL(config.base, source.trim()) });
+      if (source && !/^data:image\//i.test(source.trim())) items.push({ url: absoluteURL(config.base, source) });
     }
     return { ok: true, value: { items: items } };
   }

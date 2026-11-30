@@ -6,7 +6,7 @@
       "id": "mangadex-api",
       "version": 3,
       "script": "https://raw.githubusercontent.com/proxy-link/mangacarta-sources/main/mangadex/engine.js",
-      "scriptSHA256": "1a53c239ae6bd2b74a8eaf728d1fc9248d78f8927cfd1b4a614c4081da110fbe",
+      "scriptSHA256": "1061f8ffbc477c3d864fe384fb8b3a9566c6f8887b30d1d7bb954c987d455e1f",
       "sources": [
         {
           "localId": "mangadex",
