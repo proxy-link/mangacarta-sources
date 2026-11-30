@@ -8,12 +8,20 @@
     return context.source.configuration || {};
   }
 
-  function fail(code, message) {
-    return { ok: false, error: { code: code, message: message } };
+  function fail(code, message, retryAfterSeconds, details) {
+    var error = { code: code, message: message };
+    if (typeof retryAfterSeconds === "number") error.retryAfterSeconds = retryAfterSeconds;
+    if (details) error.details = details;
+    return { ok: false, error: error };
   }
 
-  function hostError(message) {
-    throw { hostErrorCode: "http", message: message };
+  function hostError(message, status) {
+    throw { hostErrorCode: "http", message: message, details: { status: status } };
+  }
+
+  function rateLimited(seconds) {
+    throw { hostErrorCode: "rate_limited", message: "Madara rate limit",
+            retryAfterSeconds: seconds };
   }
 
   function settings(context) {
@@ -82,7 +90,10 @@
       var id = pathID(config, attribute(titleMatch[1], "href"));
       if (!id) continue;
       var imageTag = /<img\b[^>]*>/i.exec(block);
-      var cover = imageTag ? absoluteURL(config.base, attribute(imageTag[0], "src").trim()) : "";
+      var coverSource = imageTag ? attribute(imageTag[0], "data-src") ||
+        attribute(imageTag[0], "data-lazy-src") || attribute(imageTag[0], "src") : "";
+      var cover = coverSource && !/^data:/i.test(coverSource.trim()) ?
+        absoluteURL(config.base, coverSource.trim()) : "";
       var chapterMatch = /<(?:span|div)\b[^>]*class=["'][^"']*\bchapter(?:\s|["'])[^>]*>[\s\S]*?<a\b([^>]*)>/i.exec(block);
       var chapterID = chapterMatch ? pathID(config, attribute(chapterMatch[1], "href")) : "";
       cards.push({ id: id, title: decodeEntities(titleMatch[2]), coverURL: cover, chapterId: chapterID });
@@ -141,7 +152,10 @@
       responseType: "text"
     });
     context.signal.throwIfAborted();
-    if (response.status < 200 || response.status >= 300) hostError("Madara HTTP " + response.status);
+    if (response.status === 429) rateLimited(response.retryAfterSeconds);
+    if (response.status < 200 || response.status >= 300) {
+      hostError("Madara HTTP " + response.status, response.status);
+    }
     return response.body;
   }
 
@@ -160,7 +174,22 @@
   async function listing(context, operation, req, config) {
     var query = operation === "search" ? String(req.query || "") : "";
     var cursor = parseCursor(req.page && req.page.cursor, operation, query);
-    var html = await request(context, pageRequestURL(config, operation, query, cursor.sitePage));
+    var url = pageRequestURL(config, operation, query, cursor.sitePage);
+    var response;
+    try {
+      response = await context.host.http.request({ url: url, method: "GET", headers: {}, responseType: "text" });
+      context.signal.throwIfAborted();
+    } catch (error) {
+      throw error;
+    }
+    if (response.status === 404 && cursor.sitePage > 1) {
+      return { ok: true, value: { items: [], nextCursor: null, exhausted: true } };
+    }
+    if (response.status === 429) rateLimited(response.retryAfterSeconds);
+    if (response.status < 200 || response.status >= 300) {
+      hostError("Madara HTTP " + response.status, response.status);
+    }
+    var html = response.body;
     var allRows = parseCards(html, config);
     var limit = Math.max(1, Math.min(50, Number(req.page && req.page.limit) || 20));
     var items = allRows.slice(cursor.rowOffset, cursor.rowOffset + limit);
@@ -241,6 +270,9 @@
       return fail("unsupported", "Unsupported Madara operation");
     } catch (error) {
       if (error && error.code === "invalid_request") return fail(error.code, error.message);
+      if (error && error.hostErrorCode) {
+        return fail(error.hostErrorCode, error.message, error.retryAfterSeconds, error.details);
+      }
       throw error;
     }
   }
