@@ -243,6 +243,62 @@
           "configuration": { "baseURL": "https://lilymanga.net", "directory": "comic" }
         }
       ]
+    },
+    {
+      "id": "mangathemesia",
+      "version": 1,
+      "script": "https://raw.githubusercontent.com/proxy-link/mangacarta-sources/main/mangathemesia/engine.js",
+      "scriptSHA256": "ad0ce24edc314ecf71edb3d825ac37db17ea31a649a08efac268cddeeea6bbaf",
+      "sources": [
+        {
+          "localId": "thunderscans",
+          "name": "Thunderscans",
+          "engine": "mangaThemesiaTheme",
+          "adult": "mixed",
+          "capabilities": {
+            "search": true,
+            "popular": true,
+            "latestUpdates": true,
+            "detail": true,
+            "chapters": true,
+            "pages": true,
+            "webURL": true
+          },
+          "languages": {
+            "mode": "fixed",
+            "values": [
+              "en"
+            ]
+          },
+          "network": {
+            "httpOrigins": [
+              "https://en-thunderscans.com"
+            ],
+            "browserOrigins": [],
+            "assetOrigins": [
+              "https://en-thunderscans.com"
+            ]
+          },
+          "presentation": {
+            "feeds": {
+              "popular": {
+                "eyebrow": "Popular"
+              },
+              "latestUpdates": {
+                "eyebrow": "New chapters"
+              }
+            }
+          },
+          "hostAPI": {
+            "minimum": "1.0",
+            "maximumExclusive": "2.0"
+          },
+          "configuration": {
+            "baseURL": "https://en-thunderscans.com",
+            "directory": "comics"
+          }
+        }
+      ]
     }
   ]
 }
