@@ -248,7 +248,7 @@
       "id": "mangathemesia",
       "version": 1,
       "script": "https://raw.githubusercontent.com/proxy-link/mangacarta-sources/main/mangathemesia/engine.js",
-      "scriptSHA256": "ad0ce24edc314ecf71edb3d825ac37db17ea31a649a08efac268cddeeea6bbaf",
+      "scriptSHA256": "0ebdbd88ebf35886fea35286c605aeb9af3f703abfdc5908f7e98fa4b74bea04",
       "sources": [
         {
           "localId": "thunderscans",

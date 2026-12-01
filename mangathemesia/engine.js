@@ -92,7 +92,9 @@
         if (/all\s+chapters/i.test(cleanText(anchor[2]))) continue;
         chapter = candidate; break;
       }
-      if (chapter) rows.push({ chapterId: chapter, listing: { id: id, title: decodeEntities(title) } });
+      var image = /<img\b[^>]*>/i.exec(block), cover = image ? attribute(image[0], "src") : "";
+      if (chapter) rows.push({ chapterId: chapter, listing: { id: id, title: decodeEntities(title),
+        coverURL: cover ? absoluteURL(config.base, cover) : "" } });
     });
     return rows;
   }
@@ -149,7 +151,6 @@
     var allRows = operation === "latestUpdates" ? latestRows(response.body, config) : listingCards(response.body, config);
     var limit = Math.max(1, Math.min(50, Number(req.page && req.page.limit) || 20));
     var items = allRows.slice(cursor.rowOffset, cursor.rowOffset + limit);
-    if (operation === "latestUpdates" && items.length) items = items;
     var exhausted = allRows.length === 0 || (operation === "latestUpdates" && cursor.rowOffset + items.length >= allRows.length);
     var nextPage = cursor.sitePage, nextOffset = cursor.rowOffset + limit;
     if (operation === "latestUpdates") {
@@ -210,16 +211,33 @@
     var id = String(req.chapterId || "");
     if (!id || id.indexOf("/") >= 0 || id.indexOf("\\") >= 0) throw { code: "invalid_request", message: "Invalid root chapter id" };
     var html = (await fetch(context, config.base + "/" + encodeURIComponent(id) + "/")).body;
-    var match = /ts_reader\.run\s*\(\s*([\s\S]*?)\s*\)\s*;?/i.exec(html);
-    if (!match) throw { code: "invalid_result", message: "Chapter page has no ts_reader image data (chapter may be locked)" };
+    var marker = /ts_reader\.run\s*\(/i.exec(html);
+    if (!marker) throw { code: "invalid_result", message: "Chapter page has no ts_reader image data (chapter may be locked)" };
+    var start = marker.index + marker[0].length;
+    while (/\s/.test(html.charAt(start))) start += 1;
+    var depth = 0, inString = false, escaped = false, end = -1;
+    for (var index = start; index < html.length; index += 1) {
+      var character = html.charAt(index);
+      if (inString) {
+        if (escaped) escaped = false;
+        else if (character === "\\") escaped = true;
+        else if (character === '"') inString = false;
+      } else if (character === '"') inString = true;
+      else if (character === "{") depth += 1;
+      else if (character === "}") {
+        depth -= 1;
+        if (depth === 0) { end = index + 1; break; }
+      }
+    }
+    if (end < 0) throw { code: "invalid_result", message: "Invalid ts_reader image data" };
     var data;
-    try { data = JSON.parse(match[1]); } catch (error) { throw { code: "invalid_result", message: "Invalid ts_reader image data" }; }
+    try { data = JSON.parse(html.slice(start, end)); } catch (error) { throw { code: "invalid_result", message: "Invalid ts_reader image data" }; }
     var images = data && data.sources && data.sources[0] && data.sources[0].images;
     if (!Array.isArray(images) || !images.length) throw { code: "invalid_result", message: "Chapter has no reader images" };
     var baseOrigin = /^https:\/\/[^/]+/i.exec(config.base);
     var allowed = Array.isArray(config.assetOrigins) ? config.assetOrigins : [baseOrigin ? baseOrigin[0] : config.base];
     var items = images.map(function (url) {
-      var absolute = String(url).replace(/\\\//g, "/"), origin = /^https:\/\/[^/]+/i.exec(absolute);
+      var absolute = String(url), origin = /^https:\/\/[^/]+/i.exec(absolute);
       if (!origin || !allowed.some(function (item) { return origin[0].toLowerCase() === String(item).toLowerCase(); })) {
         throw { code: "invalid_result", message: "Reader image is outside declared asset origins" };
       }
