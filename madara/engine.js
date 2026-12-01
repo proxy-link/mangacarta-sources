@@ -31,8 +31,25 @@
     }
     return {
       base: String(config.baseURL).replace(/\/$/, ""),
-      directory: String(config.directory).replace(/^\/+|\/+$/g, "")
+      directory: String(config.directory).replace(/^\/+|\/+$/g, ""),
+      readingMode: READING_MODES.indexOf(config.readingMode) >= 0 ? config.readingMode : null
     };
+  }
+
+  // Host API 1.5 `detail.readingMode`. Older hosts ignore it.
+  var READING_MODES = ["rightToLeft", "leftToRight", "vertical"];
+
+  // The site's own "Type" row, mapped only where it is unambiguous. "Manga" gives no hint:
+  // Madara sites mislabel strips as Manga (LilyManga does), and the host's default is
+  // already right to left. A site whose every title is a strip sets `readingMode` in its
+  // configuration, which wins over the Type row.
+  var TYPE_READING_MODES = { manhwa: "vertical", manhua: "vertical", webtoon: "vertical", comic: "leftToRight" };
+
+  function readingModeHint(html, config) {
+    if (config.readingMode) return config.readingMode;
+    var match = html.match(/<h5>\s*Type\s*<\/h5>\s*<\/div>\s*<div class=["']summary-content["'][^>]*>([\s\S]*?)<\/div>/i);
+    if (!match) return null;
+    return TYPE_READING_MODES[decodeEntities(match[1]).toLowerCase()] || null;
   }
 
   function directoryPath(config) {
@@ -222,7 +239,10 @@
     var tags = [];
     var genreBlock = (html.match(/<div class=["']genres-content["'][^>]*>([\s\S]*?)<\/div>/i) || [])[1] || "";
     genreBlock.replace(/<a\b[^>]*>([\s\S]*?)<\/a>/gi, function (_, tag) { tags.push({ name: decodeEntities(tag) }); });
-    return { ok: true, value: { title: decodeEntities(title), description: decodeEntities(description), tags: tags } };
+    var value = { title: decodeEntities(title), description: decodeEntities(description), tags: tags };
+    var readingMode = readingModeHint(html, config);
+    if (readingMode) value.readingMode = readingMode;
+    return { ok: true, value: value };
   }
 
   async function chapters(context, req, config) {
