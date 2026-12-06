@@ -18,11 +18,11 @@ Configuration:
 deduplicated by series identity and paged using opaque cursors. An unsupported configured
 Featured link is a configuration error. The empty list is a valid, exhausted feed.
 
-The index is a reviewable, unpublished proposal. **Owner approval is still required for
-the provisional fixed `["und"]` language declaration and for a production Featured list.**
-Gists provide no reliable language metadata, so chapters omit language. No series is
-hard-coded in the engine. Do not publish this proposal until those decisions and the app's
-fixture/runtime review are complete.
+The index is a reviewable, unpublished proposal. The owner approved fixed `["und"]` with
+chapter language omitted on 2026-12-06; gists provide no reliable language metadata.
+**A production Featured list still awaits owner curation.** No series is hard-coded in the
+engine. Do not publish this proposal until that decision and the app's fixture/runtime
+review are complete.
 
 The declaration requires Host API 1.4, open asset origins, and the mixed adult class.
 It requests only Cubari APIs; it never fetches assets or sends image-load reports.
