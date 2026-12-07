@@ -243,6 +243,74 @@
           "configuration": { "baseURL": "https://lilymanga.net", "directory": "comic", "readingMode": "vertical" }
         }
       ]
+    },
+    {
+      "id": "mangakatana",
+      "version": 1,
+      "script": "https://raw.githubusercontent.com/proxy-link/mangacarta-sources/main/mangakatana/engine.js",
+      "scriptSHA256": "4ae2a21e12db42d9981b85af993629696c429c3da1d9e1037d44704b19deb4e7",
+      "sources": [
+        {
+          "localId": "mangakatana",
+          "name": "MangaKatana",
+          "engine": "mangaKatana",
+          "adult": "mixed",
+          "capabilities": {
+            "search": true,
+            "popular": true,
+            "latestUpdates": true,
+            "newTitles": true,
+            "detail": true,
+            "chapters": true,
+            "pages": true,
+            "webURL": true
+          },
+          "languages": {
+            "mode": "fixed",
+            "values": [
+              "en"
+            ]
+          },
+          "network": {
+            "httpOrigins": [
+              "https://mangakatana.com"
+            ],
+            "browserOrigins": [
+              "https://mangakatana.com"
+            ],
+            "assetOrigins": [
+              "https://mangakatana.com",
+              "https://i1.mangakatana.com"
+            ]
+          },
+          "presentation": {
+            "feeds": {
+              "popular": {
+                "eyebrow": "Hot Manga"
+              },
+              "latestUpdates": {
+                "eyebrow": "New chapters"
+              },
+              "newTitles": {
+                "eyebrow": "New manga"
+              }
+            }
+          },
+          "hostAPI": {
+            "minimum": "1.0",
+            "maximumExclusive": "2.0"
+          },
+          "configuration": {
+            "baseURL": "https://mangakatana.com",
+            "directory": "manga",
+            "pageArray": "thzq",
+            "assetOrigins": [
+              "https://mangakatana.com",
+              "https://i1.mangakatana.com"
+            ]
+          }
+        }
+      ]
     }
   ]
 }
