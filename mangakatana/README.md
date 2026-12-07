@@ -14,6 +14,8 @@ size. Full series/chapter path IDs preserve percent-encoded slugs and avoid cros
 
 Page URLs come from the site's inert quoted-string array (configured as `thzq`), without evaluating
 page JavaScript. Malformed, missing, executable or off-list page data fails the whole chapter.
+Inactive HTML-comment scripts are ignored. Regexp-expression decoys resembling declarations are
+unsupported and fail closed; the engine does not parse arbitrary JavaScript expressions.
 Image headers and transforms are unsupported. The only image origins in this declaration are
 `https://mangakatana.com` and `https://i1.mangakatana.com`.
 

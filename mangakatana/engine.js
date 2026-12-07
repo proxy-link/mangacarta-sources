@@ -252,6 +252,9 @@
   }
   async function pages(context, config, req) {
     var html = checkHTTP(await request(context, pageURL(config, req.chapterId, true)));
+    // Ignore inactive HTML comments while preserving raw text inside active scripts.
+    html = html.replace(/<!--[\s\S]*?-->|<script\b[^>]*>[\s\S]*?<\/script>/gi,
+      function (part) { return part.indexOf("<!--") === 0 ? "" : part; });
     var scripts = /<script\b[^>]*>([\s\S]*?)<\/script>/gi, script, images = null;
     while ((script = scripts.exec(html))) {
       var mask = codeMask(script[1]), pattern = new RegExp("\\b(?:var|let|const)\\s+" + config.pageArray + "\\s*=\\s*\\[", "g"), match;

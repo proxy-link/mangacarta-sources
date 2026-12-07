@@ -248,7 +248,7 @@
       "id": "mangakatana",
       "version": 1,
       "script": "https://raw.githubusercontent.com/proxy-link/mangacarta-sources/main/mangakatana/engine.js",
-      "scriptSHA256": "4ae2a21e12db42d9981b85af993629696c429c3da1d9e1037d44704b19deb4e7",
+      "scriptSHA256": "d0a9b92d13631ee4bc492761e1dc788e5a121c3169b14ba7d8121113cbbc05d7",
       "sources": [
         {
           "localId": "mangakatana",
