@@ -245,6 +245,62 @@
       ]
     },
     {
+      "id": "cubari",
+      "version": 1,
+      "script": "https://raw.githubusercontent.com/proxy-link/mangacarta-sources/main/cubari/engine.js",
+      "scriptSHA256": "ad53b46ab24ad17675c1725129f4ad7808c23da4aebff796cb576b43c790a7f0",
+      "sources": [
+        {
+          "localId": "cubari",
+          "name": "Cubari",
+          "engine": "cubari",
+          "adult": "mixed",
+          "capabilities": {
+            "search": true,
+            "popular": true,
+            "detail": true,
+            "chapters": true,
+            "pages": true,
+            "webURL": true
+          },
+          "languages": {
+            "mode": "fixed",
+            "values": [
+              "und"
+            ]
+          },
+          "network": {
+            "httpOrigins": [
+              "https://cubari.moe"
+            ],
+            "browserOrigins": [
+              "https://cubari.moe"
+            ],
+            "assetOrigins": [
+              "https://cubari.moe"
+            ],
+            "openAssetOrigins": true
+          },
+          "presentation": {
+            "feeds": {
+              "popular": {
+                "title": "Featured"
+              }
+            }
+          },
+          "hostAPI": {
+            "minimum": "1.4",
+            "maximumExclusive": "2.0"
+          },
+          "configuration": {
+            "baseURL": "https://cubari.moe",
+            "placeholderCoverURL": "https://cubari.moe/static/cubari_logo.png",
+            "featuredSeries": []
+          }
+        }
+      ]
+    },
+    {
       "id": "mangakatana",
       "version": 1,
       "script": "https://raw.githubusercontent.com/proxy-link/mangacarta-sources/main/mangakatana/engine.js",
