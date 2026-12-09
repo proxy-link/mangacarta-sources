@@ -33,6 +33,29 @@ site also serves some thumbnails from `imgs-2.2xstorage.com`, `storage.waitst.co
 `storage4.waitst.com`; those hosts are not declared, so such a cover is omitted and the Listing
 stays coverless. A page image off the declared hosts fails the whole chapter.
 
+Evidence for the undeclared thumbnail hosts (owner decision pending; adding them is a
+declaration-only change to `assetOrigins`, `imageReferer.destinations` and configuration).
+Covers omitted with the two declared hosts: 5 of 24 on hot page 1, 9 of 24 on hot page 2,
+8 of 28 and 10 of 28 on search pages 1 and 2 for "love", 3 of 10 on search "one piece".
+Probes on 2026-12-09 00:17:42–00:18:03 UTC, no cookies, redirects not followed; bodies were
+hashed, then deleted:
+
+| URL | Referer | Status | Body SHA-256 |
+|---|---|---|---|
+| `https://imgs-2.2xstorage.com/thumb/tower-of-god.webp` | none | 403 html | `037e51a1…2685455` |
+| same | root | 200 webp 225×301 | `93c3448e…8b7` |
+| `https://storage.waitst.com/thumb/the-great-mage-returns-after-4000-years.webp` | none | 403 html | `ce7e822d…94e2` |
+| same | root | 200 webp 193×278 | `51e13657…608` |
+| `https://storage4.waitst.com/thumb/one-piece-official-colored.webp` | none | 403 html | `16b51486…16ee` |
+| same | root | 200 webp 200×273 | `51a2b79c…9608` |
+
+Full hashes: `037e51a12aa05c633a7fe57c5d06cef5c3a96785e455788655e6f7e172685455`,
+`93c3448ee5d470cbe868b03b19e04d3ef82e5b29317c68ef816e98c7df1108b7`,
+`ce7e822d2fbe31e2307ca6429c99c6b1edab398183693b71e0530e800a4594e2`,
+`51e13657fb7c072d1e025d6dad21275e11ce0773077f47d4b36bb197456b6e9c`,
+`16b51486791e3698b0a60f72963c7bb59aa12148086b136418633b431f5216ee`,
+`51a2b79ce3ad1484550dc7dd82d3b095faed25e87d9c48ccd954ae99d8649608`.
+
 **Content rating.** Feed cards carry no genres, so discovery rows are unrated, and unrated rows
 are hidden from mixed-source discovery while adult content is switched off. Detail genres map
 Hentai/Pornographic to `pornographic`; Adult/Erotica/Smut/SM-BDSM to `erotica`; Ecchi/Mature to
