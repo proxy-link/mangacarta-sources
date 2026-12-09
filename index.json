@@ -403,13 +403,19 @@
             ],
             "assetOrigins": [
               "https://img-r1.2xstorage.com",
-              "https://img-r2.2xstorage.com"
+              "https://img-r2.2xstorage.com",
+              "https://imgs-2.2xstorage.com",
+              "https://storage.waitst.com",
+              "https://storage4.waitst.com"
             ],
             "imageReferer": {
               "origin": "https://www.mangagoku.com",
               "destinations": [
                 "https://img-r1.2xstorage.com",
-                "https://img-r2.2xstorage.com"
+                "https://img-r2.2xstorage.com",
+                "https://imgs-2.2xstorage.com",
+                "https://storage.waitst.com",
+                "https://storage4.waitst.com"
               ],
               "covers": true
             }
@@ -432,7 +438,10 @@
             "baseURL": "https://www.mangagoku.com",
             "assetOrigins": [
               "https://img-r1.2xstorage.com",
-              "https://img-r2.2xstorage.com"
+              "https://img-r2.2xstorage.com",
+              "https://imgs-2.2xstorage.com",
+              "https://storage.waitst.com",
+              "https://storage4.waitst.com"
             ]
           }
         }

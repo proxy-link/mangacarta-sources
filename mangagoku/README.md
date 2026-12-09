@@ -27,16 +27,19 @@ A later page that returns 404 ends the feed.
 Chapter `updated_at` values are UTC (the site's JSON-LD gives the same instant with `Z`). The
 chapter identity is `{slug}/{chapter_slug}`; the number is the API's `chapter_num`.
 
-**Images.** Pages and covers on `img-r1.2xstorage.com` and `img-r2.2xstorage.com` return 403
-without a Referer and load with only `Referer: https://www.mangagoku.com/`, with no cookies. The
-site also serves some thumbnails from `imgs-2.2xstorage.com`, `storage.waitst.com` and
-`storage4.waitst.com`; those hosts are not declared, so such a cover is omitted and the Listing
-stays coverless. A page image off the declared hosts fails the whole chapter.
+**Images.** The image hosts return 403 without a Referer and load with only
+`Referer: https://www.mangagoku.com/`, with no cookies. Pages and most covers come from
+`img-r1.2xstorage.com` and `img-r2.2xstorage.com`; the site also serves some thumbnails from
+`imgs-2.2xstorage.com`, `storage.waitst.com` and `storage4.waitst.com`. The owner approved those
+three as exact origins on 2026-12-09, so all five are in `assetOrigins` and
+`imageReferer.destinations`, with no wildcards, and the install disclosure lists each one. A cover
+on any other host is omitted and the Listing stays coverless; a page image on any other host fails
+the whole chapter.
 
-Evidence for the undeclared thumbnail hosts (owner decision pending; adding them is a
-declaration-only change to `assetOrigins`, `imageReferer.destinations` and configuration).
-Covers omitted with the two declared hosts: 5 of 24 on hot page 1, 9 of 24 on hot page 2,
-8 of 28 and 10 of 28 on search pages 1 and 2 for "love", 3 of 10 on search "one piece".
+Evidence for the three thumbnail-only hosts. Without them, covers were missing from 5 of 24 rows
+on hot page 1, 9 of 24 on hot page 2, 8 of 28 and 10 of 28 on search pages 1 and 2 for "love", and
+3 of 10 on search "one piece".
+
 Probes on 2026-12-09 00:17:42–00:18:03 UTC, no cookies, redirects not followed; bodies were
 hashed, then deleted:
 
