@@ -367,6 +367,76 @@
           }
         }
       ]
+    },
+    {
+      "id": "mangagoku",
+      "version": 1,
+      "script": "https://raw.githubusercontent.com/proxy-link/mangacarta-sources/main/mangagoku/engine.js",
+      "scriptSHA256": "2bb3d63b7bc97e66d3c9c936b6ecb5e6ce87af87f879fb696daf4e46d493a85a",
+      "sources": [
+        {
+          "localId": "mangagoku",
+          "name": "MangaGoku",
+          "engine": "mangaGoku",
+          "adult": "mixed",
+          "capabilities": {
+            "search": true,
+            "popular": true,
+            "newTitles": true,
+            "detail": true,
+            "chapters": true,
+            "pages": true,
+            "webURL": true
+          },
+          "languages": {
+            "mode": "fixed",
+            "values": [
+              "en"
+            ]
+          },
+          "network": {
+            "httpOrigins": [
+              "https://www.mangagoku.com"
+            ],
+            "browserOrigins": [
+              "https://www.mangagoku.com"
+            ],
+            "assetOrigins": [
+              "https://img-r1.2xstorage.com",
+              "https://img-r2.2xstorage.com"
+            ],
+            "imageReferer": {
+              "origin": "https://www.mangagoku.com",
+              "destinations": [
+                "https://img-r1.2xstorage.com",
+                "https://img-r2.2xstorage.com"
+              ],
+              "covers": true
+            }
+          },
+          "presentation": {
+            "feeds": {
+              "popular": {
+                "eyebrow": "Hot Manga"
+              },
+              "newTitles": {
+                "eyebrow": "New manga"
+              }
+            }
+          },
+          "hostAPI": {
+            "minimum": "1.7",
+            "maximumExclusive": "2.0"
+          },
+          "configuration": {
+            "baseURL": "https://www.mangagoku.com",
+            "assetOrigins": [
+              "https://img-r1.2xstorage.com",
+              "https://img-r2.2xstorage.com"
+            ]
+          }
+        }
+      ]
     }
   ]
 }
