@@ -23,6 +23,8 @@ not offered: the latest feed's cards carry no chapter link, and guessing a chapt
 "Ch N" badge would break decimal chapters. Every feed page must carry the site's "Page N" marker
 for the requested page, so a layout change or a clamped page fails instead of reading as empty.
 A later page that returns 404 ends the feed.
+The marker is read only from its own `<span>`, because `<title>` echoes the query and "- Page N"
+without the total.
 
 Chapter `updated_at` values are UTC (the site's JSON-LD gives the same instant with `Z`). The
 chapter identity is `{slug}/{chapter_slug}`; the number is the API's `chapter_num`.

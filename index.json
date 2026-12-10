@@ -372,7 +372,7 @@
       "id": "mangagoku",
       "version": 1,
       "script": "https://raw.githubusercontent.com/proxy-link/mangacarta-sources/main/mangagoku/engine.js",
-      "scriptSHA256": "2bb3d63b7bc97e66d3c9c936b6ecb5e6ce87af87f879fb696daf4e46d493a85a",
+      "scriptSHA256": "178d173c0f129e1001c4492f964ba3748d0fd1d1919a2c0ca0fc60c0aa748f2c",
       "sources": [
         {
           "localId": "mangagoku",

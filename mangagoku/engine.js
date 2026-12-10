@@ -68,8 +68,10 @@
   }
   // The page marker ("Page 2" or "Page 2 / 4123") proves a recognisable feed page and that the
   // site served the page that was asked for, rather than silently clamping to another one.
+  // It ends its own <span>. <title> and the metadata come first and echo the query and "- Page 2",
+  // so an unanchored match would read those. markup() has already removed the comments inside it.
   function marker(body) {
-    var match = /\bPage\s*(?:<!-- -->)?\s*([0-9]+)(?:\s*(?:<!-- -->)?\s*\/\s*(?:<!-- -->)?\s*([0-9]+))?/.exec(body);
+    var match = /(?:>|· )Page\s+([0-9]+)(?:\s*\/\s*([0-9]+))?\s*<\/span>/.exec(body);
     if (!match) problem("invalid_response", "Missing MangaGoku feed marker");
     return { page: Number(match[1]), last: match[2] ? Number(match[2]) : null };
   }
