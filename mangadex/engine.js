@@ -44,6 +44,17 @@
     }).join("&");
   }
 
+  function mangadexLanguage(tag) {
+    return tag === "es-419" ? "es-la" : String(tag).toLowerCase();
+  }
+
+  function requestLanguage(request, context) {
+    var tag = typeof request.language === "string" && request.language !== ""
+      ? request.language
+      : (((context.source || {}).languages || {}).values || [])[0];
+    return mangadexLanguage(typeof tag === "string" && tag !== "" ? tag : "en");
+  }
+
   // Statuses come back as values (Host API §4.1); this is where site semantics live.
   // 404 is "not found", which callers decide how to report.
   async function getJSON(context, cfg, path, pairs) {
@@ -161,6 +172,7 @@
       return { ok: true, value: { items: [], nextCursor: null, exhausted: true } };
     }
     var body = await getJSON(context, cfg, "/manga", pairs.concat([
+      ["availableTranslatedLanguage[]", requestLanguage(request, context)],
       ["includes[]", "cover_art"], ["limit", limit], ["offset", offset]
     ]));
     var data = (body && body.data) || [];
@@ -178,7 +190,7 @@
       return { ok: true, value: { items: [], nextCursor: null, exhausted: true } };
     }
     var chapters = await getJSON(context, cfg, "/chapter", [
-      ["includes[]", "manga"], ["translatedLanguage[]", request.language || "en"],
+      ["includes[]", "manga"], ["translatedLanguage[]", requestLanguage(request, context)],
       ["order[readableAt]", "desc"], ["limit", chapterLimit], ["offset", offset]
     ]);
     var rows = (chapters && chapters.data) || [];
@@ -256,7 +268,7 @@
     var offset = 0;
     while (offset < MAX_CHAPTERS) {
       var body = await getJSON(context, cfg, "/chapter", [
-        ["manga", request.listingId], ["translatedLanguage[]", request.language || "en"],
+        ["manga", request.listingId], ["translatedLanguage[]", requestLanguage(request, context)],
         ["order[chapter]", "asc"], ["includes[]", "scanlation_group"],
         ["limit", MAX_LIMIT], ["offset", offset]
       ]);

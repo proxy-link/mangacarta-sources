@@ -4,9 +4,9 @@
   "bundles": [
     {
       "id": "mangadex-api",
-      "version": 3,
+      "version": 4,
       "script": "https://raw.githubusercontent.com/proxy-link/mangacarta-sources/main/mangadex/engine.js",
-      "scriptSHA256": "014e994ec44764ca87477a08464ac4b932df3330facd567e48f353cecf7f2c73",
+      "scriptSHA256": "4d5f87835724d3ec7e467fef2b575da3082830f224a40aa79f59377fc09b25c5",
       "sources": [
         {
           "localId": "mangadex",
@@ -26,7 +26,7 @@
             "webURL": true,
             "listing": true
           },
-          "languages": { "mode": "fixed", "values": ["en"] },
+          "languages": { "mode": "selectable", "values": ["en", "es-419", "es", "pt-BR", "fr", "id", "ru", "it", "de", "tr", "vi", "pl", "ar", "th", "uk", "zh", "zh-HK", "ko", "ja", "tl", "ms", "hu", "cs", "ro", "nl"] },
           "network": {
             "httpOrigins": ["https://api.mangadex.org", "https://api.mangadex.network"],
             "browserOrigins": ["https://mangadex.org"],
@@ -226,9 +226,9 @@
     },
     {
       "id": "madara",
-      "version": 1,
+      "version": 2,
       "script": "https://raw.githubusercontent.com/proxy-link/mangacarta-sources/main/madara/engine.js",
-      "scriptSHA256": "1061f8ffbc477c3d864fe384fb8b3a9566c6f8887b30d1d7bb954c987d455e1f",
+      "scriptSHA256": "0d2fe51b73c1c82ade0b198762c0430c7dc62d3c2f5b3cc3047514cb7159d255",
       "sources": [
         {
           "localId": "lilymanga",
@@ -240,7 +240,210 @@
           "network": { "httpOrigins": ["https://lilymanga.net"], "browserOrigins": [], "assetOrigins": ["https://lilymanga.net"] },
           "presentation": { "feeds": { "popular": { "eyebrow": "Popular" }, "latestUpdates": { "eyebrow": "New chapters" } } },
           "hostAPI": { "minimum": "1.0", "maximumExclusive": "2.0" },
-          "configuration": { "baseURL": "https://lilymanga.net", "directory": "comic" }
+          "configuration": { "baseURL": "https://lilymanga.net", "directory": "comic", "readingMode": "vertical" }
+        }
+      ]
+    },
+    {
+      "id": "cubari",
+      "version": 1,
+      "script": "https://raw.githubusercontent.com/proxy-link/mangacarta-sources/main/cubari/engine.js",
+      "scriptSHA256": "ad53b46ab24ad17675c1725129f4ad7808c23da4aebff796cb576b43c790a7f0",
+      "sources": [
+        {
+          "localId": "cubari",
+          "name": "Cubari",
+          "engine": "cubari",
+          "adult": "mixed",
+          "capabilities": {
+            "search": true,
+            "popular": true,
+            "detail": true,
+            "chapters": true,
+            "pages": true,
+            "webURL": true
+          },
+          "languages": {
+            "mode": "fixed",
+            "values": [
+              "und"
+            ]
+          },
+          "network": {
+            "httpOrigins": [
+              "https://cubari.moe"
+            ],
+            "browserOrigins": [
+              "https://cubari.moe"
+            ],
+            "assetOrigins": [
+              "https://cubari.moe"
+            ],
+            "openAssetOrigins": true
+          },
+          "presentation": {
+            "feeds": {
+              "popular": {
+                "title": "Featured"
+              }
+            }
+          },
+          "hostAPI": {
+            "minimum": "1.4",
+            "maximumExclusive": "2.0"
+          },
+          "configuration": {
+            "baseURL": "https://cubari.moe",
+            "placeholderCoverURL": "https://cubari.moe/static/cubari_logo.png",
+            "featuredSeries": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "mangakatana",
+      "version": 1,
+      "script": "https://raw.githubusercontent.com/proxy-link/mangacarta-sources/main/mangakatana/engine.js",
+      "scriptSHA256": "d0a9b92d13631ee4bc492761e1dc788e5a121c3169b14ba7d8121113cbbc05d7",
+      "sources": [
+        {
+          "localId": "mangakatana",
+          "name": "MangaKatana",
+          "engine": "mangaKatana",
+          "adult": "mixed",
+          "capabilities": {
+            "search": true,
+            "popular": true,
+            "latestUpdates": true,
+            "newTitles": true,
+            "detail": true,
+            "chapters": true,
+            "pages": true,
+            "webURL": true
+          },
+          "languages": {
+            "mode": "fixed",
+            "values": [
+              "en"
+            ]
+          },
+          "network": {
+            "httpOrigins": [
+              "https://mangakatana.com"
+            ],
+            "browserOrigins": [
+              "https://mangakatana.com"
+            ],
+            "assetOrigins": [
+              "https://mangakatana.com",
+              "https://i1.mangakatana.com"
+            ]
+          },
+          "presentation": {
+            "feeds": {
+              "popular": {
+                "eyebrow": "Hot Manga"
+              },
+              "latestUpdates": {
+                "eyebrow": "New chapters"
+              },
+              "newTitles": {
+                "eyebrow": "New manga"
+              }
+            }
+          },
+          "hostAPI": {
+            "minimum": "1.0",
+            "maximumExclusive": "2.0"
+          },
+          "configuration": {
+            "baseURL": "https://mangakatana.com",
+            "directory": "manga",
+            "pageArray": "thzq",
+            "assetOrigins": [
+              "https://mangakatana.com",
+              "https://i1.mangakatana.com"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mangagoku",
+      "version": 1,
+      "script": "https://raw.githubusercontent.com/proxy-link/mangacarta-sources/main/mangagoku/engine.js",
+      "scriptSHA256": "178d173c0f129e1001c4492f964ba3748d0fd1d1919a2c0ca0fc60c0aa748f2c",
+      "sources": [
+        {
+          "localId": "mangagoku",
+          "name": "MangaGoku",
+          "engine": "mangaGoku",
+          "adult": "mixed",
+          "capabilities": {
+            "search": true,
+            "popular": true,
+            "newTitles": true,
+            "detail": true,
+            "chapters": true,
+            "pages": true,
+            "webURL": true
+          },
+          "languages": {
+            "mode": "fixed",
+            "values": [
+              "en"
+            ]
+          },
+          "network": {
+            "httpOrigins": [
+              "https://www.mangagoku.com"
+            ],
+            "browserOrigins": [
+              "https://www.mangagoku.com"
+            ],
+            "assetOrigins": [
+              "https://img-r1.2xstorage.com",
+              "https://img-r2.2xstorage.com",
+              "https://imgs-2.2xstorage.com",
+              "https://storage.waitst.com",
+              "https://storage4.waitst.com"
+            ],
+            "imageReferer": {
+              "origin": "https://www.mangagoku.com",
+              "destinations": [
+                "https://img-r1.2xstorage.com",
+                "https://img-r2.2xstorage.com",
+                "https://imgs-2.2xstorage.com",
+                "https://storage.waitst.com",
+                "https://storage4.waitst.com"
+              ],
+              "covers": true
+            }
+          },
+          "presentation": {
+            "feeds": {
+              "popular": {
+                "eyebrow": "Hot Manga"
+              },
+              "newTitles": {
+                "eyebrow": "New manga"
+              }
+            }
+          },
+          "hostAPI": {
+            "minimum": "1.7",
+            "maximumExclusive": "2.0"
+          },
+          "configuration": {
+            "baseURL": "https://www.mangagoku.com",
+            "assetOrigins": [
+              "https://img-r1.2xstorage.com",
+              "https://img-r2.2xstorage.com",
+              "https://imgs-2.2xstorage.com",
+              "https://storage.waitst.com",
+              "https://storage4.waitst.com"
+            ]
+          }
         }
       ]
     },
