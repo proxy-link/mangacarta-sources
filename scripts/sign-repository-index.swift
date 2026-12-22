@@ -235,7 +235,7 @@ func insideCheckout(_ url: URL) -> Bool {
 }
 func privateKey(_ path: String) throws -> Curve25519.Signing.PrivateKey {
     let url = canonicalPath(path)
-    try require(!insideCheckout(url), "Key files must be outside every checkout")
+    try require(!insideCheckout(url) && !insideCheckout(URL(fileURLWithPath: path).standardizedFileURL), "Key files must be outside every checkout")
     // Do not include underlying errors: some errors include paths or file contents.
     guard let bytes = try? Data(contentsOf: url), bytes.count == 32,
           let key = try? Curve25519.Signing.PrivateKey(rawRepresentation: bytes) else {
@@ -336,11 +336,20 @@ func run() throws {
     try require(allowed[command] == Set(options.keys),"Invalid command or options")
     switch command {
     case "generate-key":
-        let url=canonicalPath(try option("--out"))
-        try require(!insideCheckout(url),"Key destination must be outside every checkout")
+        let destination = try option("--out")
+        let url=canonicalPath(destination)
+        try require(!insideCheckout(url) && !insideCheckout(URL(fileURLWithPath:destination).standardizedFileURL),"Key destination must be outside every checkout")
         try require(!FileManager.default.fileExists(atPath:url.path),"Key destination already exists")
         let key=Curve25519.Signing.PrivateKey()
-        try require(FileManager.default.createFile(atPath:url.path,contents:key.rawRepresentation,attributes:[.posixPermissions:0o600]),"Cannot create key file")
+        // Create privately, then link exclusively: a concurrent destination must never be overwritten.
+        let staging = url.deletingLastPathComponent().appendingPathComponent(".key-" + UUID().uuidString)
+        try FileManager.default.createDirectory(at: staging, withIntermediateDirectories: false,
+                                                attributes: [.posixPermissions: 0o700])
+        defer { try? FileManager.default.removeItem(at: staging) }
+        let temporary = staging.appendingPathComponent("key")
+        try require(FileManager.default.createFile(atPath:temporary.path,contents:key.rawRepresentation,
+                                                  attributes:[.posixPermissions:0o600]),"Cannot create key file")
+        try FileManager.default.linkItem(at: temporary, to: url)
         print(encode(key.publicKey.rawRepresentation)); print(digest(key.publicKey.rawRepresentation))
     case "sign":
         let index=URL(fileURLWithPath:try option("--index")); let bytes=try Data(contentsOf:index)

@@ -18,6 +18,12 @@ class Signing(unittest.TestCase):
             self.run_tool('sign','--index',index,'--key-file',key)
             sig=pathlib.Path(str(index)+'.sig'); self.assertEqual(len(sig.read_bytes()),86)
             self.run_tool('verify','--index',index)
+            other_public=self.run_tool('generate-key','--out',d/'third').splitlines()[0]
+            obj['publicKey']=other_public; index.write_text(json.dumps(obj))
+            self.run_tool('verify','--index',index,ok=False)
+            obj['publicKey']=public
+            self.run_tool('generate-key','--out',key,ok=False)
+            self.assertEqual(key.stat().st_mode & 0o777,0o600)
             index.write_bytes(original+b' '); self.run_tool('verify','--index',index,ok=False)
             index.write_bytes(original); sig.write_bytes(sig.read_bytes()+b'\n')
             self.run_tool('verify','--index',index,ok=False)
@@ -28,6 +34,11 @@ class Signing(unittest.TestCase):
             self.run_tool('generate-key','--out',checkout/'key',ok=False)
             link=d/'link'; link.symlink_to(checkout,target_is_directory=True)
             self.run_tool('generate-key','--out',link/'key',ok=False)
+            (checkout/'outside').symlink_to(d,target_is_directory=True)
+            self.run_tool('generate-key','--out',checkout/'outside'/'escaped-key',ok=False)
+            tracked=checkout/'tracked-key'; tracked.write_bytes(key.read_bytes())
+            obj.update(format=2,publicKey=public); index.write_text(json.dumps(obj))
+            self.run_tool('sign','--index',index,'--key-file',tracked,ok=False)
             replacement=self.run_tool('generate-key','--out',d/'new').splitlines()[0]
             entry=json.loads(self.run_tool('rotate','--old-key-file',key,'--replacement',replacement,'--reason','planned rotation'))
             obj.update(format=2,publicKey=replacement,previousKeys=[entry]); index.write_text(json.dumps(obj))
