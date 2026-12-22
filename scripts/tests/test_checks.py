@@ -22,6 +22,7 @@ class Checks(unittest.TestCase):
    index['bundles'][0]['sources'][0].pop('name'); index['name']='Changed'; index['sequence']=1; write(); bad('sequence not raised')
    index['sequence']=2; write(); checks.check(root,base); print('PASS good raised sequence')
    (root/'key').write_bytes(bytes(range(32))); git('add','key'); bad('tracked private key'); git('reset','-q','key'); (root/'key').unlink()
+   (root/'key.pem').write_bytes(b'-----BEGIN PRIVATE KEY-----\nthrowaway fixture\n-----END PRIVATE KEY-----\n'); git('add','key.pem'); bad('tracked PEM private key'); git('reset','-q','key.pem'); (root/'key.pem').unlink()
    # A legitimate new bundle version and raised sequence pass.
    index['bundles'][0].update(version=2,script='bundles/test/2/engine.js'); new=root/'bundles/test/2/engine.js'; new.parent.mkdir(); new.write_bytes(data); write(); checks.check(root,base); print('PASS good raised version')
 if __name__=='__main__': unittest.main()

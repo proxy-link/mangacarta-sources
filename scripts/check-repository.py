@@ -53,7 +53,7 @@ def check(root,base):
   data=git(root,'cat-file','blob',oid.decode()); working=root/name.decode()
   for candidate in [data]+([working.read_bytes()] if working.is_file() else []):
    stripped=candidate.strip()
-   suspicious=len(candidate)==32 or b'PRIVATE KEY-----' in candidate
+   suspicious=len(candidate)==32 or re.search(rb'(?m)^-----BEGIN [A-Z ]*PRIVATE KEY-----\r?$',candidate) is not None
    # Conservative whole-file detection for raw, hexadecimal and base64 private seeds.
    suspicious |= re.fullmatch(rb'[0-9a-fA-F]{64}',stripped) is not None
    if re.fullmatch(rb'[A-Za-z0-9_+/=-]{43,44}',stripped):
