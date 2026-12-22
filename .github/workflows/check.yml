@@ -1,0 +1,21 @@
+name: Check repository
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check publication rules
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: python3 scripts/check-repository.py --base "$BASE"
+      - name: Test commands and rejection cases
+        run: python3 -m unittest discover -s scripts/tests -v
+      - name: Verify shared vector
+        run: swift scripts/sign-repository-index.swift vector
