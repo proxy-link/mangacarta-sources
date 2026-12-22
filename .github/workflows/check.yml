@@ -1,6 +1,8 @@
 name: Check repository
 on:
   pull_request:
+  push:
+    branches: [main]
 permissions:
   contents: read
 jobs:
@@ -13,7 +15,7 @@ jobs:
           persist-credentials: false
       - name: Check publication rules
         env:
-          BASE: ${{ github.event.pull_request.base.sha }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: python3 scripts/check-repository.py --base "$BASE"
       - name: Test commands and rejection cases
         run: python3 -m unittest discover -s scripts/tests -v
