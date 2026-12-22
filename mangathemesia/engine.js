@@ -171,6 +171,24 @@
     while ((match = pattern.exec(block))) tags.push({ name: cleanText(match[1]) });
     return tags;
   }
+  function tagNames(tags) {
+    return tags.map(function (tag) { return tag.name.toLowerCase().replace(/[^a-z0-9]+/g, ""); })
+      .filter(function (name) { return name; });
+  }
+  // These titles are never served, whatever the reader's settings. Browse cards carry no tags,
+  // so the title's own page is the first place they can be recognised.
+  function refuseExcluded(tags) {
+    if (tagNames(tags).some(function (name) { return name === "lolicon" || name === "shotacon"; }))
+      throw { code: "invalid_result", message: "This title is not available from this Source" };
+  }
+  function ratingFrom(tags) {
+    var names = tagNames(tags);
+    function any(list) { return list.some(function (name) { return names.indexOf(name) >= 0; }); }
+    if (any(["hentai", "pornographic"])) return "pornographic";
+    if (any(["adult", "erotica", "smut", "manhwahot"])) return "erotica";
+    if (any(["ecchi", "mature"])) return "suggestive";
+    return names.length ? "safe" : null; // No tags at all is unknown, never safe.
+  }
   async function detail(context, req, config) {
     var html = (await fetch(context, listingURL(config, req.listingId))).body;
     var title = (html.match(/<h1\b[^>]*class=[\"'][^\"']*entry-title[^\"']*[\"'][^>]*>([\s\S]*?)<\/h1>/i) || [])[1] || req.listingId;
@@ -180,11 +198,13 @@
     var description = descriptionEnd < 0 ? "" : html.slice(descriptionStart + 1, descriptionEnd);
     var coverTag = (html.match(/<div\b[^>]*class=[\"'][^\"']*\bthumb\b[^\"']*[\"'][^>]*>[\s\S]*?<img\b[^>]*>/i) || [])[0] || "";
     var cover = attribute(coverTag, "src");
-    var tags = tagsFrom(html), names = tags.map(function (tag) { return tag.name.toLowerCase(); });
-    var rating = names.indexOf("adult") >= 0 ? "erotica" :
-      (names.indexOf("ecchi") >= 0 || names.indexOf("mature") >= 0 ? "suggestive" : "safe");
-    return { ok: true, value: { title: cleanText(title), description: cleanText(description), tags: tags,
-      status: statusFrom(html), coverURL: cover ? absoluteURL(config.base, cover) : "", contentRating: rating } };
+    var tags = tagsFrom(html);
+    refuseExcluded(tags);
+    var rating = ratingFrom(tags);
+    var value = { title: cleanText(title), description: cleanText(description), tags: tags,
+      status: statusFrom(html), coverURL: cover ? absoluteURL(config.base, cover) : "" };
+    if (rating) value.contentRating = rating;
+    return { ok: true, value: value };
   }
   function chaptersFrom(html, config) {
     var output = [], marker = html.search(/id=["']chapterlist["']/i);
@@ -205,7 +225,9 @@
   }
   async function chapters(context, req, config) {
     var id = req.listingId || req.mangaId;
-    return { ok: true, value: { items: chaptersFrom((await fetch(context, listingURL(config, id))).body, config) } };
+    var html = (await fetch(context, listingURL(config, id))).body;
+    refuseExcluded(tagsFrom(html));
+    return { ok: true, value: { items: chaptersFrom(html, config) } };
   }
   async function pages(context, req, config) {
     var id = String(req.chapterId || "");
