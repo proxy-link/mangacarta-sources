@@ -204,10 +204,13 @@
     var body = markup(checkHTTP(await request(context, config.base + "/manga/" + req.chapterId)));
     var images = /<img\b[^>]*>/gi, match, output = [];
     var page = new RegExp("^https?://[^/?#]+/" + slug + "/[^/?#]+/[0-9]+\\.(?:webp|jpe?g|png|gif|avif)$", "i");
+    // Some chapters are stored under /zin/{title}/{chapter}/{file}. There the title may be spelled
+    // differently from the listing, and the file is not always a plain number (chap_0_1.jpg).
+    var stored = /^https?:\/\/[^/?#]+\/zin\/[^/?#]+\/[^/?#]+\/[^/?#]+\.(?:webp|jpe?g|png|gif|avif)$/i;
     while ((match = images.exec(body))) {
       var src = attr(match[0], "src").trim();
       // Reader images live under /{listing}/{chapter}/{n}; covers under /thumb/ and site art are not pages.
-      if (page.test(src)) output.push({ url: asset(config, src), headers: {} });
+      if (page.test(src) || stored.test(src)) output.push({ url: asset(config, src), headers: {} });
     }
     if (!output.length) problem("invalid_response", "Missing MangaGoku page images");
     return { items: output };

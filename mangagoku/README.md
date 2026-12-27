@@ -15,7 +15,7 @@ must also be declared in the Source's network policy; configuration cannot grant
 | newTitles | `/manga-list/new-manga` then `?page=N` |
 | detail | `/manga/{slug}`, from the page's schema.org `Book` JSON-LD (parsed as data) |
 | chapters | `GET /api/manga/{slug}/chapters?limit=-1` (JSON, newest first) |
-| pages | `/manga/{slug}/{chapter-slug}`: `<img>` tags under `/{slug}/{folder}/{n}.webp`, in document order |
+| pages | `/manga/{slug}/{chapter-slug}`: `<img>` tags under `/{slug}/{folder}/{n}.webp` or `/zin/{title}/{folder}/{file}`, in document order |
 | webURL | `/manga/{slug}` |
 
 The legacy `/search/story/…` route is Cloudflare-challenged and is not used. Latest updates are
@@ -37,6 +37,11 @@ three as exact origins on 2026-12-09, so all five are in `assetOrigins` and
 `imageReferer.destinations`, with no wildcards, and the install disclosure lists each one. A cover
 on any other host is omitted and the Listing stays coverless; a page image on any other host fails
 the whole chapter.
+
+**Pages under `/zin/` (bundle 2).** Some chapters are served from
+`https://storage.waitst.com/zin/{title}/{folder}/{file}`, where the title can be spelled differently
+from the listing and the file is not always a plain number. Bundle 1 found no pages in them and
+failed the whole chapter. Four of 28 chapters sampled on 2026-12-27 UTC were stored this way.
 
 Evidence for the three thumbnail-only hosts. Without them, covers were missing from 5 of 24 rows
 on hot page 1, 9 of 24 on hot page 2, 8 of 28 and 10 of 28 on search pages 1 and 2 for "love", and
