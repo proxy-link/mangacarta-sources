@@ -4,9 +4,9 @@
   "bundles": [
     {
       "id": "mangadex-api",
-      "version": 4,
+      "version": 5,
       "script": "https://raw.githubusercontent.com/proxy-link/mangacarta-sources/main/mangadex/engine.js",
-      "scriptSHA256": "4d5f87835724d3ec7e467fef2b575da3082830f224a40aa79f59377fc09b25c5",
+      "scriptSHA256": "0964952beac9f9703e9d9e6a973d4cd9d0de7d2944856f42ee898f97db0f8ff2",
       "sources": [
         {
           "localId": "mangadex",
@@ -24,7 +24,8 @@
             "chapters": true,
             "pages": true,
             "webURL": true,
-            "listing": true
+            "listing": true,
+            "covers": true
           },
           "languages": { "mode": "selectable", "values": ["en", "es-419", "es", "pt-BR", "fr", "id", "ru", "it", "de", "tr", "vi", "pl", "ar", "th", "uk", "zh", "zh-HK", "ko", "ja", "tl", "ms", "hu", "cs", "ro", "nl"] },
           "network": {
@@ -43,7 +44,7 @@
               "newTitles": { "eyebrow": "Just added" }
             }
           },
-          "hostAPI": { "minimum": "1.3", "maximumExclusive": "2.0" },
+          "hostAPI": { "minimum": "1.8", "maximumExclusive": "2.0" },
           "configuration": {
             "apiBaseURL": "https://api.mangadex.org",
             "coverBaseURL": "https://uploads.mangadex.org",
@@ -54,9 +55,9 @@
     },
     {
       "id": "html-selector",
-      "version": 2,
+      "version": 3,
       "script": "https://raw.githubusercontent.com/proxy-link/mangacarta-sources/main/weebcentral/engine.js",
-      "scriptSHA256": "88ad0627fe079d8da1768f654883c199d433e43171d965aff0eb0cdc40363974",
+      "scriptSHA256": "da821a221af014e0d54a57ae18fd9f1233add3202ca569dd56ae5be0fd698ef7",
       "sources": [
         {
           "localId": "weebcentral",
@@ -197,6 +198,10 @@
                 "authorLink": "span a",
                 "tagLabel": "Tag",
                 "tagLink": "a",
+                "statusLabel": "Status",
+                "statusValue": "a",
+                "yearLabel": "Released",
+                "yearValue": "span",
                 "adultLabel": "Adult Content"
               },
               "chapter": {
@@ -226,9 +231,9 @@
     },
     {
       "id": "madara",
-      "version": 2,
+      "version": 3,
       "script": "https://raw.githubusercontent.com/proxy-link/mangacarta-sources/main/madara/engine.js",
-      "scriptSHA256": "0d2fe51b73c1c82ade0b198762c0430c7dc62d3c2f5b3cc3047514cb7159d255",
+      "scriptSHA256": "1f5dac604847852b4b2c9af88da053420908b0f2366a8bd143d91271c40c17af",
       "sources": [
         {
           "localId": "lilymanga",
@@ -302,9 +307,9 @@
     },
     {
       "id": "mangakatana",
-      "version": 1,
+      "version": 2,
       "script": "https://raw.githubusercontent.com/proxy-link/mangacarta-sources/main/mangakatana/engine.js",
-      "scriptSHA256": "d0a9b92d13631ee4bc492761e1dc788e5a121c3169b14ba7d8121113cbbc05d7",
+      "scriptSHA256": "74e211eebc62a9e8ae0b98214f25d7877c196450c7fe3e612c492e7d7917620b",
       "sources": [
         {
           "localId": "mangakatana",
@@ -370,9 +375,9 @@
     },
     {
       "id": "mangagoku",
-      "version": 2,
+      "version": 3,
       "script": "https://raw.githubusercontent.com/proxy-link/mangacarta-sources/main/mangagoku/engine.js",
-      "scriptSHA256": "ebad9bd66259954f43010ec31bd805d1698706bef5026dfe21282f3ae9f5209d",
+      "scriptSHA256": "b89577fdbfc6fa8d78cb68a1b21721a77c391cf6aa064c94cc10322f6c970567",
       "sources": [
         {
           "localId": "mangagoku",
@@ -449,9 +454,9 @@
     },
     {
       "id": "mangathemesia",
-      "version": 2,
+      "version": 3,
       "script": "https://raw.githubusercontent.com/proxy-link/mangacarta-sources/main/mangathemesia/engine.js",
-      "scriptSHA256": "6a1d407b60e92f2bec83c8bbe17a30ad99bae3503c02908edf5bf0373a1ca7f5",
+      "scriptSHA256": "5f9ab5faffed9c3171e395665ad40c5c5fbb63810afaa0ed48067f1a075e5892",
       "sources": [
         {
           "localId": "thunderscans",

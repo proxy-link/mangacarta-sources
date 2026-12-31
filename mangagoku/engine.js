@@ -155,8 +155,15 @@
     if (any(["ecchi", "mature"])) return "suggestive";
     return null; // Absence of adult evidence is unknown, never safe.
   }
+  // The page's own facts table. Its dates are when the record was added, not the title's year.
+  function statusFrom(html) {
+    var match = />\s*Status\s*<\/span>\s*<span\b[^>]*>\s*([^<]+?)\s*</i.exec(String(html));
+    var name = match ? match[1].toLowerCase() : "";
+    if (name === "canceled") name = "cancelled";
+    return ["ongoing", "completed", "hiatus", "cancelled"].indexOf(name) >= 0 ? name : null;
+  }
   async function detail(context, config, req) {
-    var url = listingURL(config, req.listingId), record = book(checkHTTP(await request(context, url)), url);
+    var url = listingURL(config, req.listingId), html = checkHTTP(await request(context, url)), record = book(html, url);
     var tags = strings(record.genre).filter(function (name) { return typeof name === "string" && name.trim(); })
       .map(function (name) { return { name: name.trim() }; });
     var authors = strings(record.author).map(function (author) { return author && typeof author.name === "string" ? author.name.trim() : ""; })
@@ -164,6 +171,8 @@
     var result = { description: typeof record.description === "string" ? record.description.trim() : "", authors: authors, tags: tags };
     var contentRating = rating(tags);
     if (contentRating) result.contentRating = contentRating;
+    var status = statusFrom(html);
+    if (status) result.status = status;
     return result;
   }
   function timestamp(value) {

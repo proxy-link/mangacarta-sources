@@ -204,6 +204,8 @@
     var value = { title: cleanText(title), description: cleanText(description), tags: tags,
       status: statusFrom(html), coverURL: cover ? absoluteURL(config.base, cover) : "" };
     if (rating) value.contentRating = rating;
+    var year = /<h1[^>]*>\s*Released\s*<\/h1>\s*<i>\s*([0-9]{4})\b/i.exec(html);
+    if (year) value.year = Number(year[1]);
     return { ok: true, value: value };
   }
   function chaptersFrom(html, config) {

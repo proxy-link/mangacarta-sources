@@ -167,6 +167,11 @@
       }
       return out;
     };
+    var fact = function (label, selector) {
+      var node = label && selector ? labelled(label) : null;
+      var found = node && node.parentElement ? node.parentElement.querySelector(selector) : null;
+      return found ? found.textContent.trim() : null;
+    };
     var descEl = document.querySelector(s.description);
     var adultEl = labelled(s.adultLabel);
     var adult = !!(adultEl && adultEl.nextElementSibling
@@ -175,8 +180,17 @@
       description: descEl ? descEl.textContent.trim() : null,
       authors: collect(labelled(s.authorLabel), s.authorLink),
       tags: collect(labelled(s.tagLabel), s.tagLink),
+      status: fact(s.statusLabel, s.statusValue),
+      year: fact(s.yearLabel, s.yearValue),
       adult: adult
     };
+  }
+
+  function statusName(raw) {
+    var name = (raw || "").toLowerCase();
+    if (name === "complete") { name = "completed"; }
+    if (name === "canceled") { name = "cancelled"; }
+    return ["ongoing", "completed", "hiatus", "cancelled"].indexOf(name) >= 0 ? name : null;
   }
 
   function chapterExtractor(s) {
@@ -281,6 +295,8 @@
       description: raw.description === null ? "" : raw.description,
       authors: raw.authors || [],
       tags: (raw.tags || []).map(function (name) { return { name: name }; }),
+      status: statusName(raw.status),
+      year: /^[0-9]{4}$/.test(raw.year || "") ? Number(raw.year) : null,
       contentRating: raw.adult ? (ratings.adult || null) : (ratings["default"] || null)
     }) };
   }

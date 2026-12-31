@@ -194,6 +194,8 @@
     while ((match = links.exec(authors))) result.authors.push(text(match[1]));
     var contentRating = rating(tags);
     if (contentRating) result.contentRating = contentRating;
+    var status = /class=["'][^"']*\bstatus\s+(ongoing|completed|cancelled)\b/i.exec(block);
+    if (status) result.status = status[1].toLowerCase();
     return result;
   }
   async function chapters(context, config, req) {

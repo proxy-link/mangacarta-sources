@@ -148,6 +148,13 @@
     return cfg.coverBaseURL + "/covers/" + item.id + "/" + art.attributes.fileName + ".512.jpg";
   }
 
+  // MangaDex marks a romanized edition "-ro", which BCP 47 would read as Romania.
+  function coverLanguage(locale) {
+    if (typeof locale !== "string" || locale === "") { return null; }
+    if (locale === "es-la") { return "es-419"; }
+    return locale.replace(/-ro$/, "-Latn");
+  }
+
   function toListing(item, cfg) {
     var attributes = item.attributes || {};
     var title = pickTitle(attributes);
@@ -311,6 +318,8 @@
       description: attributes.description ? (attributes.description.en || "") : "",
       authors: authors,
       tags: tags,
+      status: attributes.status,
+      year: typeof attributes.year === "number" ? attributes.year : null,
       contentRating: attributes.contentRating
     }) };
   }
@@ -320,6 +329,34 @@
                              [["includes[]", "cover_art"]]);
     if (!body || !body.data) { return { ok: true, value: null }; }
     return { ok: true, value: toListing(body.data, cfg) };
+  }
+
+  var MAX_COVERS = 500;         // the host keeps no more (Host API Amendment 11)
+
+  async function covers(request, context, cfg) {
+    var raw = [];
+    var offset = 0;
+    while (offset < MAX_COVERS) {
+      var body = await getJSON(context, cfg, "/cover", [
+        ["manga[]", request.listingId], ["order[volume]", "asc"],
+        ["limit", MAX_LIMIT], ["offset", offset]
+      ]);
+      var data = (body && body.data) || [];
+      raw = raw.concat(data);
+      offset += MAX_LIMIT;
+      if (data.length === 0 || offset >= body.total) { break; }
+    }
+    // The same URL shape as a Listing's cover, so the host can tell which one is current.
+    var items = raw.filter(function (cover) {
+      return cover.attributes && typeof cover.attributes.fileName === "string";
+    }).map(function (cover) {
+      return compact({
+        url: cfg.coverBaseURL + "/covers/" + request.listingId + "/" + cover.attributes.fileName + ".512.jpg",
+        volume: cover.attributes.volume || null,
+        language: coverLanguage(cover.attributes.locale)
+      });
+    });
+    return { ok: true, value: { items: items } };
   }
 
   function webURL(request, cfg) {
@@ -360,6 +397,8 @@
         return await detail(request, context, cfg);
       case "listing":
         return await listing(request, context, cfg);
+      case "covers":
+        return await covers(request, context, cfg);
       case "webURL":
         return webURL(request, cfg);
       case "pages":

@@ -232,6 +232,13 @@
     };
   }
 
+  function statusFrom(html) {
+    var match = /<h5>\s*Status\s*<\/h5>\s*<\/div>\s*<div class=["']summary-content["'][^>]*>\s*([^<]+)/i.exec(html);
+    var name = match ? match[1].trim().toLowerCase() : "";
+    if (name === "canceled") name = "cancelled";
+    if (name === "on hold") name = "hiatus";
+    return ["ongoing", "completed", "hiatus", "cancelled"].indexOf(name) >= 0 ? name : null;
+  }
   async function detail(context, req, config) {
     var html = await request(context, listingURL(config, req.listingId));
     var title = (html.match(/<div class=["']post-title["'][^>]*>[\s\S]*?<h1[^>]*>([\s\S]*?)<\/h1>/i) || [])[1] || req.listingId;
@@ -242,6 +249,8 @@
     var value = { title: decodeEntities(title), description: decodeEntities(description), tags: tags };
     var readingMode = readingModeHint(html, config);
     if (readingMode) value.readingMode = readingMode;
+    var status = statusFrom(html);
+    if (status) value.status = status;
     return { ok: true, value: value };
   }
 
