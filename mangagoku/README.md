@@ -74,5 +74,5 @@ Hentai/Pornographic to `pornographic`; Adult/Erotica/Smut/SM-BDSM to `erotica`; 
 Implementation was written independently from public site HTML and JSON captured on 2026-12-08
 and 2026-12-09 UTC with an iOS Safari UA, no cookies and no challenge solving. No public extension
 code was copied. Capture provenance, checksums and offline real-runtime tests live in the app
-repository's `MangaCartaTests/__Fixtures__/mangagoku/` and `MangaGokuEngineTests.swift`.
+repository's `EtokiTests/__Fixtures__/mangagoku/` and `MangaGokuEngineTests.swift`.
 Do not publish until the owner approves.

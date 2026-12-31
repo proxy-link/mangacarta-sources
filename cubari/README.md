@@ -28,5 +28,5 @@ The declaration requires Host API 1.4, open asset origins, and the mixed adult c
 It requests only Cubari APIs; it never fetches assets or sends image-load reports.
 The host owns asset URL validation and refuses the whole page list if any page is invalid.
 
-Offline API-response provenance and host integration tests live in MangaCarta's
-`MangaCartaTests/__Fixtures__/cubari/README.md` and `CubariEngineTests.swift`.
+Offline API-response provenance and host integration tests live in Etoki’s
+`EtokiTests/__Fixtures__/cubari/README.md` and `CubariEngineTests.swift`.

@@ -25,4 +25,4 @@ unrated. Unrated titles are hidden from mixed-source discovery when adult conten
 Implementation was independently written from public site HTML captured on 2026-12-07 UTC with
 the host's pinned iOS Safari UA. No public extension code was copied. Raw capture provenance,
 checksums and offline real-runtime integration tests live in the app repository's
-`MangaCartaTests/__Fixtures__/mangakatana/` and `MangaKatanaEngineTests.swift`.
+`EtokiTests/__Fixtures__/mangakatana/` and `MangaKatanaEngineTests.swift`.

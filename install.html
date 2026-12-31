@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Add Etoki Sources</title>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+    body { margin: 0; }
+    main { max-width: 34rem; margin: 12vh auto 0; padding: 0 1.5rem 3rem; }
+    h1 { font-family: Georgia, serif; font-size: clamp(2.5rem, 8vw, 4rem); margin: 0; }
+    p, li { line-height: 1.55; }
+    .open { display: inline-block; padding: .75rem 1.2rem; border-radius: .5rem;
+      background: #a32e2d; color: white; font-weight: 600; }
+    details { margin-top: 2rem; border-top: 1px solid #888; padding-top: 1rem; }
+    summary { cursor: pointer; padding-block: .5rem; }
+    input { box-sizing: border-box; width: 100%; padding: .65rem; font: inherit; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Etoki Sources</h1>
+    <p>Add this community repository to Etoki on your iPhone or iPad. Review
+      its address in the app, then choose the sources you want to install.</p>
+    <a class="open" href="etoki://add-repository?url=https%3A%2F%2Fproxy-link.github.io%2Fmangacarta-sources%2Findex.json">Open in Etoki</a>
+    <details>
+      <summary>Add manually</summary>
+      <ol>
+        <li>Copy the address below.</li>
+        <li>In Etoki, open Settings → Sources and tap Add repository.</li>
+        <li>Paste the address, add the repository, and choose your sources.</li>
+      </ol>
+      <label for="address">Repository address</label>
+      <input id="address" type="url" readonly value="https://proxy-link.github.io/mangacarta-sources/index.json">
+    </details>
+  </main>
+</body>
+</html>
