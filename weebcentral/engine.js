@@ -330,6 +330,12 @@
     return { ok: true, value: { url: url } };
   }
 
+  // Some sites match only one kind of apostrophe. `searchApostrophe` names the one to send.
+  function searchText(query, cfg) {
+    if (typeof query !== "string" || typeof cfg.searchApostrophe !== "string") { return query; }
+    return query.split(/['\u2018\u2019\u02bc]/).join(cfg.searchApostrophe);
+  }
+
   // ------------------------------------------------------------ dispatch
 
   async function invoke(operation, request, context) {
@@ -341,7 +347,7 @@
       switch (operation) {
       case "search":
         return await listingPage("search", request, context, cfg,
-                                 { query: request.query });
+                                 { query: searchText(request.query, cfg) });
       case "popular":
       case "newTitles":
         return await listingPage(operation, request, context, cfg, {});

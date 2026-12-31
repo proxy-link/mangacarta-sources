@@ -179,6 +179,8 @@
   function pageRequestURL(config, operation, query, sitePage) {
     var basePath = config.base + directoryPath(config);
     var path = sitePage === 1 ? basePath : basePath + "page/" + sitePage + "/";
+    // The site matches an apostrophe exactly and stores a straight one; an iPhone types a curly one.
+    if (operation === "search") query = query.replace(/[\u2018\u2019\u02bc]/g, "'");
     if (operation === "search") return path.replace(directoryPath(config), "/") + "?s=" + encodeURIComponent(query) + "&post_type=wp-manga";
     return path + "?m_orderby=" + (operation === "popular" ? "views" : "latest");
   }

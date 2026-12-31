@@ -55,9 +55,9 @@
     },
     {
       "id": "html-selector",
-      "version": 3,
+      "version": 4,
       "script": "https://raw.githubusercontent.com/proxy-link/mangacarta-sources/main/weebcentral/engine.js",
-      "scriptSHA256": "da821a221af014e0d54a57ae18fd9f1233add3202ca569dd56ae5be0fd698ef7",
+      "scriptSHA256": "45d28b844d65dc1e2c98f03e4c41818b85f5433039995e3dbd00f9376723fbba",
       "sources": [
         {
           "localId": "weebcentral",
@@ -218,6 +218,7 @@
                 "image": "section.cursor-pointer img"
               }
             },
+            "searchApostrophe": "’",
             "chapterNumber": {
               "pattern": "\\d+(\\.\\d+)?"
             },
@@ -231,9 +232,9 @@
     },
     {
       "id": "madara",
-      "version": 3,
+      "version": 4,
       "script": "https://raw.githubusercontent.com/proxy-link/mangacarta-sources/main/madara/engine.js",
-      "scriptSHA256": "1f5dac604847852b4b2c9af88da053420908b0f2366a8bd143d91271c40c17af",
+      "scriptSHA256": "ceb955282301dece1c9d974d12bbb44c7f7fb4f58b41f8507f54f29c6b5fd8dd",
       "sources": [
         {
           "localId": "lilymanga",
@@ -454,9 +455,9 @@
     },
     {
       "id": "mangathemesia",
-      "version": 3,
+      "version": 4,
       "script": "https://raw.githubusercontent.com/proxy-link/mangacarta-sources/main/mangathemesia/engine.js",
-      "scriptSHA256": "5f9ab5faffed9c3171e395665ad40c5c5fbb63810afaa0ed48067f1a075e5892",
+      "scriptSHA256": "66165e303c5f19e56fb69e346fbd0aef569ae9c89d5b1e9d8e1e01971e611406",
       "sources": [
         {
           "localId": "thunderscans",

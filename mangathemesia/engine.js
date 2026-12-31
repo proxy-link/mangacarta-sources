@@ -134,6 +134,8 @@
     if (response.status === 429) rateLimited(response.retryAfterSeconds);
     return response;
   }
+  // The site matches an apostrophe exactly. Most titles are stored with a straight one, some with a curly one.
+  function withApostrophe(query, mark) { return query.replace(/['\u2018\u2019\u02bc]/g, mark); }
   function feedURL(config, operation, query, page) {
     if (operation === "latestUpdates") return config.base + "/";
     if (operation === "popular") return config.base + directoryPath(config) + "?page=" + page + "&order=popular";
@@ -142,8 +144,16 @@
   }
   async function feed(context, operation, req, config) {
     var query = operation === "search" ? String(req.query || "") : "";
-    var cursor = parseCursor(req.page && req.page.cursor, operation, query);
-    var response = await fetch(context, feedURL(config, operation, query, cursor.sitePage));
+    var token = req.page && req.page.cursor, straight = withApostrophe(query, "'"), curly = withApostrophe(query, "\u2019");
+    // The cursor remembers which apostrophe matched, so later pages ask for the same one.
+    var form = operation === "search" && String(token || "").split("|")[1] === "search-curly" ? "search-curly" : operation;
+    var cursor = parseCursor(token, form, query);
+    var response = await fetch(context, feedURL(config, operation, form === "search-curly" ? curly : straight, cursor.sitePage));
+    if (operation === "search" && !token && straight !== curly && response.status === 200 &&
+        listingCards(response.body, config).length === 0) {
+      form = "search-curly";
+      response = await fetch(context, feedURL(config, operation, curly, cursor.sitePage));
+    }
     if (response.status === 404 && operation === "search" && cursor.sitePage > 1) {
       return { ok: true, value: { items: [], nextCursor: null, exhausted: true } };
     }
@@ -156,7 +166,7 @@
     if (operation === "latestUpdates") {
       nextOffset = cursor.rowOffset + limit;
     } else if (nextOffset >= allRows.length) { nextPage += 1; nextOffset = 0; }
-    return { ok: true, value: { items: items, nextCursor: exhausted ? null : makeCursor(operation, query, nextPage, nextOffset), exhausted: exhausted } };
+    return { ok: true, value: { items: items, nextCursor: exhausted ? null : makeCursor(form, query, nextPage, nextOffset), exhausted: exhausted } };
   }
   function statusFrom(html) {
     var match = /<h1[^>]*>\s*Status\s*<\/h1>\s*<i>([^<]+)/i.exec(html);
