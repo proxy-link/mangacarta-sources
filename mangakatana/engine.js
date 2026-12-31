@@ -99,6 +99,10 @@
     if (names.indexOf("ecchi") >= 0) return "suggestive";
     return null; // Absence of adult evidence is unknown, never safe.
   }
+  function statusFrom(block) {
+    var status = /class=["'][^"']*\bstatus\s+(ongoing|completed|cancelled)\b/i.exec(block);
+    return status ? status[1].toLowerCase() : null;
+  }
   function cards(html, config, operation) {
     var scoped = section(markup(html), "id", operation === "popular" ? "hot_book" : "book_list");
     if (scoped === null) {
@@ -117,8 +121,8 @@
       var item = { id: id, title: text(title[2]) }, image = cover(block, config), contentRating = rating(tagsFrom(block));
       if (image) item.coverURL = image;
       if (contentRating) item.contentRating = contentRating;
-      var status = /class=["'][^"']*\bstatus\s+(ongoing|completed|cancelled)\b/i.exec(block);
-      if (status) item.status = status[1].toLowerCase();
+      var status = statusFrom(block);
+      if (status) item.status = status;
       if (operation !== "latestUpdates") { output.push(item); return; }
       var chapters = section(block, "class", "chapters") || "", link = /<a\b([^>]*)>/gi, anchor;
       while ((anchor = link.exec(chapters))) {
@@ -127,6 +131,18 @@
       }
     });
     return output;
+  }
+  // A search with exactly one match redirects to that title's page instead of listing it.
+  function onlyMatch(html, config, finalURL) {
+    var id = pathID(config, finalURL, false), block = id && section(markup(html), "id", "single_book");
+    var title = block && /<h1\b[^>]*>([\s\S]*?)<\/h1>/i.exec(block);
+    if (!title) return null;
+    var item = { id: id, title: text(title[1]) }, image = cover(section(block, "class", "cover") || "", config);
+    var contentRating = rating(tagsFrom(block)), status = statusFrom(block);
+    if (image) item.coverURL = image;
+    if (contentRating) item.contentRating = contentRating;
+    if (status) item.status = status;
+    return item;
   }
   function signature(value) {
     var hash = 2166136261;
@@ -171,7 +187,9 @@
     var cursor = readCursor(config, operation, query, req.page && req.page.cursor);
     var response = await request(context, feedURL(config, operation, query, cursor.page));
     if (response.status === 404 && cursor.page > 1) return { items: [], nextCursor: null, exhausted: true };
-    var rows = cards(checkHTTP(response), config, operation), limit = req.page.limit;
+    var html = checkHTTP(response), only = operation === "search" ? onlyMatch(html, config, response.finalURL) : null;
+    if (only) return { items: [only], nextCursor: null, exhausted: true };
+    var rows = cards(html, config, operation), limit = req.page.limit;
     if (cursor.offset > rows.length) problem("invalid_request", "Cursor is beyond the current site page");
     var items = rows.slice(cursor.offset, cursor.offset + limit), nextOffset = cursor.offset + items.length;
     var exhausted = rows.length === 0 || (operation === "popular" && nextOffset >= rows.length);
@@ -194,8 +212,8 @@
     while ((match = links.exec(authors))) result.authors.push(text(match[1]));
     var contentRating = rating(tags);
     if (contentRating) result.contentRating = contentRating;
-    var status = /class=["'][^"']*\bstatus\s+(ongoing|completed|cancelled)\b/i.exec(block);
-    if (status) result.status = status[1].toLowerCase();
+    var status = statusFrom(block);
+    if (status) result.status = status;
     return result;
   }
   async function chapters(context, config, req) {
