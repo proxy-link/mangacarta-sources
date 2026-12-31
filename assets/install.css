@@ -37,8 +37,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .header-inner > :last-child { font-size: .9rem; font-weight: 650; }
 .intro { padding-block: clamp(2rem, 6vw, 5rem) clamp(1.75rem, 5vw, 3rem); }
 h1, h2, p { margin: 0; }
-h1 { font-size: clamp(2.5rem, 7vw, 5.4rem); line-height: 1; letter-spacing: -.079em; font-weight: 780; }
+h1 { font-size: clamp(2.5rem, 7vw, 5.4rem); line-height: 1; letter-spacing: -.05em; font-weight: 780; }
 .intro p { max-width: 52ch; margin-top: 1.15rem; font-size: clamp(1rem, 2vw, 1.2rem); color: var(--muted); }
+.setup-jump { display: none; }
 .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(17rem, .48fr); gap: 1.5rem; align-items: start; }
 .catalog, .setup { background: var(--panel); border: 1px solid var(--rule); border-radius: 1.15rem; }
 .catalog { padding-inline: clamp(1rem, 3vw, 1.75rem); }
@@ -68,6 +69,7 @@ button { margin-top: .6rem; padding: .55rem .75rem; font: inherit; font-weight: 
 .site-footer { color: var(--muted); font-size: .875rem; padding-block: 1.5rem 2rem; }
 @media (max-width: 47rem) {
   .layout { grid-template-columns: minmax(0, 1fr); }
+  .setup-jump { display: inline-block; margin-top: .85rem; font-weight: 650; }
 }
 @media (max-width: 28rem) {
   .source { grid-template-columns: 3rem minmax(0, 1fr); }
